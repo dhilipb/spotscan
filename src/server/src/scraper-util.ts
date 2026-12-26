@@ -3,7 +3,7 @@ import { LocationFeedResponseMedia, TagFeedResponseItemsItem } from 'instagram-p
 import { get, has } from 'lodash';
 import { injectable } from 'tsyringe';
 
-import { InstagramClient, Logger } from './helpers';
+import { Config, InstagramClient, Logger } from './helpers';
 import { InstagramUtil } from './instagram-util';
 import {
   InstaResponseItem,
@@ -85,8 +85,9 @@ export class ScraperUtil {
       }
 
       // Add users found
-      const usersFound = this.findUsersFromPosts(posts);
-      console.log(usersFound);
+      if (Config.Instagram.Scrape.DiscoverUsers) {
+        await this.addDiscoveredUsers(this.findUsersFromPosts(posts), username);
+      }
 
       const filteredPosts = posts.filter(InstagramUtil.isValidImage)
       this.logger.log(username, 'Retrieved:', posts.length, 'Filtered:', filteredPosts.length, 'items')
@@ -100,15 +101,34 @@ export class ScraperUtil {
     return []
   }
 
-  private findUsersFromPosts(posts: UserFeedResponseItem[]) {
-    const usersFound = new Set();
+  private findUsersFromPosts(posts: UserFeedResponseItem[]): Set<string> {
+    const usersFound = new Set<string>();
     posts.forEach(post => {
-      let ids = (post.caption?.text ?? '').match(/@(.*?)[\s\r\n]/g) || [];
-      ids.forEach(id => {
-        usersFound.add(id.trim().replace('@', ''));
-      });
+      for (const match of (post.caption?.text ?? '').matchAll(/@([a-z0-9._]{1,30})/gi)) {
+        usersFound.add(match[1].toLowerCase().replace(/\.+$/, ''));
+      }
+      // Tagged accounts are more reliable than caption mentions
+      for (const tag of (post as any).usertags?.in ?? []) {
+        if (tag?.user?.username) {
+          usersFound.add(tag.user.username.toLowerCase());
+        }
+      }
     });
     return usersFound;
+  }
+
+  /** Insert-only: never resets lastScraped / source of accounts already known. */
+  async addDiscoveredUsers(usernames: Iterable<string>, source: string): Promise<void> {
+    const scrapedUserDto = getModelForClass(ScrapedUserDto);
+    let added = 0;
+    for (const username of usernames) {
+      if (username === source.toLowerCase()) {
+        continue;
+      }
+      const result = await scrapedUserDto.updateOne({ username }, { $setOnInsert: { username, source } }, { upsert: true }).exec();
+      added += (result as any).upserted?.length || 0;
+    }
+    this.logger.log(source, 'Discovered new users:', added);
   }
 
   async getByHashtag(hashtag: string): Promise<TagFeedResponseItemsItem[]> {

@@ -1,14 +1,18 @@
-FROM node:10-alpine
+FROM node:18-alpine
+
+# webpack 4 (Angular 10) needs the legacy OpenSSL provider on Node 17+
+ENV NODE_OPTIONS=--openssl-legacy-provider
+RUN corepack enable
 
 WORKDIR /app
 
-COPY package.json /app/
-RUN npm install
+COPY package.json pnpm-lock.yaml /app/
+RUN pnpm install --frozen-lockfile
 
 COPY . /app
 
-RUN npm run build:all
+RUN pnpm run build:all
 
 EXPOSE 3000
 
-CMD [ "npm", "run", "start:built" ]
+CMD [ "pnpm", "run", "start:built" ]

@@ -17,6 +17,8 @@ export const Config = {
   Instagram: {
     Scrape: {
       Users: false,
+      // Follow @mentions found in scraped captions and add those accounts to the scrape list
+      DiscoverUsers: true,
       Tags: false,
       Locations: false
     },

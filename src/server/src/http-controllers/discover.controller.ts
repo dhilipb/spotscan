@@ -1,10 +1,12 @@
-import { Controller, Get } from '@overnightjs/core';
+import { Controller, Get, Post } from '@overnightjs/core';
+import { getModelForClass } from '@typegoose/typegoose';
 import { Request, Response } from 'express';
 import { take } from 'lodash';
 import { injectable } from 'tsyringe';
 
 import { InstagramClient } from '../helpers/instagram';
 import { Logger } from '../helpers/logger';
+import { ScrapedUserDto } from '../models';
 import { Scraper } from '../scraper';
 
 @injectable()
@@ -21,6 +23,18 @@ export class DiscoverController {
   public async user(req: Request, res: Response): Promise<Response> {
     const username = req.params.username;
     this.logger.log('Retrieving for user: ' + username);
+    const items = await this.scraper.scrapeUser(username);
+    return res.json({ username, items: items.length });
+  }
+
+  /** Add an account to the scrape list (scraped on the next update) and scrape it now. */
+  @Post('account/:username')
+  public async addAccount(req: Request, res: Response): Promise<Response> {
+    const username = (req.params.username || '').replace(/^@/, '').toLowerCase();
+    if (!/^[a-z0-9._]{1,30}$/.test(username)) {
+      return res.status(400).json({ error: 'invalid username' });
+    }
+    await getModelForClass(ScrapedUserDto).updateOne({ username }, { $set: { username, source: 'manual' } }, { upsert: true }).exec();
     const items = await this.scraper.scrapeUser(username);
     return res.json({ username, items: items.length });
   }

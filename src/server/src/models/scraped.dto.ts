@@ -7,6 +7,10 @@ export class ScrapedUserDto {
 
   @prop()
   lastScraped: Date;
+
+  /** 'manual' = added by the user, otherwise the username whose post mentioned this account */
+  @prop()
+  source: string;
 }
 
 @modelOptions({ options: { customName: 'Hashtag' } })

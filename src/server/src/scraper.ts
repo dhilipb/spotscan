@@ -10,6 +10,8 @@ import { ScraperUtil } from './scraper-util';
 export class Scraper {
   private readonly logger: Logger = new Logger(this)
 
+  private readonly MAX_USERS_PER_RUN = 50
+
   constructor(private scraperUtil: ScraperUtil) { }
 
   async scrapeUser(username: string, storeResults: boolean = true): Promise<ScrapedPostDto[]> {
@@ -55,12 +57,18 @@ export class Scraper {
 
     // Scrape random users form list
     if (Config.Instagram.Scrape.Users) {
-      let users = await getModelForClass(ScrapedUserDto).find().sort({ lastScraped: 'descending' }).exec()
-
-      const userNames = shuffle(users.map((model) => model.username))
-      for (const user of userNames) {
-        this.logger.log('Scraping user', user)
-        await this.scrapeUser(user)
+      const userModel = getModelForClass(ScrapedUserDto)
+      const done = new Set<string>()
+      // Re-query each round so accounts discovered from mentions are scraped too (never-scraped first, then oldest)
+      for (let round = 0; round < this.MAX_USERS_PER_RUN; round++) {
+        const pending = (await userModel.find().exec()).filter((u) => !done.has(u.username))
+        if (!pending.length) {
+          break
+        }
+        const next = shuffle(pending.filter((u) => !u.lastScraped))[0] || pending.sort((a, b) => +a.lastScraped - +b.lastScraped)[0]
+        done.add(next.username)
+        this.logger.log('Scraping user', next.username)
+        await this.scrapeUser(next.username)
         await Util.randomSleep(1, 5, TimeUnit.MINUTES)
       }
     }
