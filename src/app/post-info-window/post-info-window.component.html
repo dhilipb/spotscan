@@ -1,11 +1,19 @@
-<div class="map-info-window-container" *ngIf="post">
-  <a [href]="'https://instagram.com/p/' + post?.code" target="_blank">
-    <img [src]="(post?.images)[0]" class="insta-image" onerror="this.parentNode.parentNode.style.display = 'none'" />
-  </a>
-  <div class="author" *ngIf="post?.username">
-    <a [href]="'https://instagram.com/' + post.username" target="_blank">&#64;{{ post.username }}</a>
-    | {{ post?.taken_at * 1000 | dateAgo }} | ❤️ {{ post?.like_count }} <br />
-    <ng-container *ngIf="isAdmin"> <a href="#" (click)="deletePost.emit(post)">🗑</a> | <a href="#" (click)="refreshPost.emit(post)">↩️</a> </ng-container>
+@if (post) {
+  <div class="map-info-window-container">
+    <a [href]="'https://instagram.com/p/' + post?.code" target="_blank">
+      <img [src]="(post?.images)[0]" class="insta-image" onerror="this.parentNode.parentNode.style.display = 'none'" />
+    </a>
+    @if (post?.username) {
+      <div class="author">
+        <a [href]="'https://instagram.com/' + post.username" target="_blank">&#64;{{ post.username }}</a>
+        | {{ post?.taken_at * 1000 | dateAgo }} | ❤️ {{ post?.like_count }} <br />
+        @if (isAdmin) {
+          <a href="#" (click)="deletePost.emit(post)">🗑</a> | <a href="#" (click)="refreshPost.emit(post)">↩️</a>
+        }
+      </div>
+    }
+    @if (post?.caption && showCaption) {
+      <div class="caption">{{ post.caption }}</div>
+    }
   </div>
-  <div class="caption" *ngIf="post?.caption && showCaption">{{ post.caption }}</div>
-</div>
+}
