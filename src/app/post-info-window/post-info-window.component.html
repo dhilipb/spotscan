@@ -3,7 +3,7 @@
     <img [src]="(post?.images)[0]" class="insta-image" onerror="this.parentNode.parentNode.style.display = 'none'" />
   </a>
   <div class="author" *ngIf="post?.username">
-    <a [href]="'https://instagram.com/' + post.username" target="_blank">@{{ post.username }}</a>
+    <a [href]="'https://instagram.com/' + post.username" target="_blank">&#64;{{ post.username }}</a>
     | {{ post?.taken_at * 1000 | dateAgo }} | ❤️ {{ post?.like_count }} <br />
     <ng-container *ngIf="isAdmin"> <a href="#" (click)="deletePost.emit(post)">🗑</a> | <a href="#" (click)="refreshPost.emit(post)">↩️</a> </ng-container>
   </div>
