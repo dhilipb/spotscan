@@ -1,7 +1,5 @@
-FROM node:18-alpine
+FROM node:22-alpine
 
-# webpack 4 (Angular 10) needs the legacy OpenSSL provider on Node 17+
-ENV NODE_OPTIONS=--openssl-legacy-provider
 RUN corepack enable
 
 WORKDIR /app
