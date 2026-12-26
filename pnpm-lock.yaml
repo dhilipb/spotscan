@@ -24,8 +24,8 @@ importers:
         specifier: ^21.2.28
         version: 21.2.28(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(@angular/platform-browser@21.2.28(@angular/animations@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1)))(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1)))(rxjs@6.6.7)
       '@angular/google-maps':
-        specifier: ^12.0.1
-        version: 12.2.13(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7)
+        specifier: ^21.2.14
+        version: 21.2.14(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7)
       '@angular/platform-browser':
         specifier: ^21.2.28
         version: 21.2.28(@angular/animations@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1)))(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))
@@ -402,12 +402,12 @@ packages:
       '@angular/platform-browser': 21.2.28
       rxjs: ^6.5.3 || ^7.4.0
 
-  '@angular/google-maps@12.2.13':
-    resolution: {integrity: sha512-iSej7gRAFZfcJ61scFI+lLird4oy0l4a2ipsoXvEiR5lwumHFGB63wT8zmG6GRQXu2SAfxnItdjRGZSTu5MVqw==}
+  '@angular/google-maps@21.2.14':
+    resolution: {integrity: sha512-xryo+ZozEtIvrlSrjTNErUKYvJciJBzV2xGPVw+xdrZF+clgzNxF6fX7/+n3lfGJ3QWqiWQj326o3tYu19b8Wg==}
     peerDependencies:
-      '@angular/common': ^12.0.0 || ^13.0.0-0
-      '@angular/core': ^12.0.0 || ^13.0.0-0
-      rxjs: ^6.5.3 || ^7.0.0
+      '@angular/common': ^21.0.0 || ^22.0.0
+      '@angular/core': ^21.0.0 || ^22.0.0
+      rxjs: ^6.5.3 || ^7.4.0
 
   '@angular/platform-browser-dynamic@21.2.28':
     resolution: {integrity: sha512-j0oLjSlfffVWwwV4edByO5Wn58ysAPiUWso9z9Ztlia0j+0vJEOZ+KE8x9ung5AtXUt3SxgHJa3/MSE9Zg15eA==}
@@ -2153,9 +2153,8 @@ packages:
   '@types/express@4.17.25':
     resolution: {integrity: sha512-dVd04UKsfpINUnK0yBoYHDF3xu7xVH4BuDotC/xGuycx4CgbP48X/KF/586bcObxT0HENHXEU8Nqtu6NR+eKhw==}
 
-  '@types/googlemaps@3.43.3':
-    resolution: {integrity: sha512-ZWNoz/O8MPEpiajvj7QiqCY8tTLFNqNZ/a+s+zTV58wFVNAvvqV4bdGfnsjTb5Cs4V6wEsLrX8XRhmnyYJ2Tdg==}
-    deprecated: 'Types for the Google Maps browser API have moved to @types/google.maps. Note: these types are not for the googlemaps npm package, which is a Node API.'
+  '@types/google.maps@3.67.1':
+    resolution: {integrity: sha512-QdE8NLNQqtcviVa9THwgLVMU1prlZtYWYcOFQzhsjRBTQgTbcvLT2mgPsa7SeLsQJToMb83pvAiEEH01AZlHWw==}
 
   '@types/http-errors@2.0.5':
     resolution: {integrity: sha512-r8Tayk8HJnX0FztbZN7oVqGccWgw98T/0neJphO91KkmOzug1KkofZURD4UaD5uH8AqcFLfdPErnBod0u71/qg==}
@@ -6007,11 +6006,11 @@ snapshots:
       rxjs: 6.6.7
       tslib: 2.9.1
 
-  '@angular/google-maps@12.2.13(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7)':
+  '@angular/google-maps@21.2.14(@angular/common@21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7))(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7)':
     dependencies:
       '@angular/common': 21.2.28(@angular/core@21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1))(rxjs@6.6.7)
       '@angular/core': 21.2.28(@angular/compiler@21.2.28)(rxjs@6.6.7)(zone.js@0.15.1)
-      '@types/googlemaps': 3.43.3
+      '@types/google.maps': 3.67.1
       rxjs: 6.6.7
       tslib: 2.9.1
 
@@ -7788,7 +7787,7 @@ snapshots:
       '@types/qs': 6.15.1
       '@types/serve-static': 1.15.10
 
-  '@types/googlemaps@3.43.3': {}
+  '@types/google.maps@3.67.1': {}
 
   '@types/http-errors@2.0.5': {}
 
