@@ -3,9 +3,10 @@ import { Component, ElementRef, EventEmitter, Input, OnInit, Output } from '@ang
 import { ScrapedPostDto } from '../models';
 
 @Component({
-  selector: 'ss-posts-display',
-  templateUrl: './posts-display.component.html',
-  styleUrls: ['./posts-display.component.scss']
+    selector: 'ss-posts-display',
+    templateUrl: './posts-display.component.html',
+    styleUrls: ['./posts-display.component.scss'],
+    standalone: false
 })
 export class PostsDisplayComponent implements OnInit {
 

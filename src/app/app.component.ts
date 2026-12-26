@@ -10,9 +10,10 @@ import { ScrapedPostDto } from './models';
 import { ApiService } from './services';
 
 @Component({
-  selector: 'ss-app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
+    selector: 'ss-app-root',
+    templateUrl: './app.component.html',
+    styleUrls: ['./app.component.scss'],
+    standalone: false
 })
 export class AppComponent implements OnInit {
 

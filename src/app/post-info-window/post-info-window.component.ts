@@ -4,9 +4,10 @@ import { ScrapedPostDto } from '../models';
 
 
 @Component({
-  selector: 'ss-post-info-window',
-  templateUrl: './post-info-window.component.html',
-  styleUrls: ['./post-info-window.component.scss']
+    selector: 'ss-post-info-window',
+    templateUrl: './post-info-window.component.html',
+    styleUrls: ['./post-info-window.component.scss'],
+    standalone: false
 })
 export class PostInfoWindowComponent implements OnInit {
 
