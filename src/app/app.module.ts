@@ -1,4 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { BrowserModule } from '@angular/platform-browser';
@@ -10,23 +10,16 @@ import { PostInfoWindowComponent } from './post-info-window/post-info-window.com
 import { HeaderComponent } from './header/header.component';
 import { PostsDisplayComponent } from './posts-display/posts-display.component';
 
-@NgModule({
-   declarations: [	
-      AppComponent,
-      PostInfoWindowComponent,
-      DateAgoPipe,
-      HeaderComponent,
-      PostsDisplayComponent
-   ],
-   imports: [
-      BrowserModule,
-      AppRoutingModule,
-      GoogleMapsModule,
-      HttpClientModule
-   ],
-   providers: [],
-   bootstrap: [
-      AppComponent
-   ]
-})
+@NgModule({ declarations: [
+        AppComponent,
+        PostInfoWindowComponent,
+        DateAgoPipe,
+        HeaderComponent,
+        PostsDisplayComponent
+    ],
+    bootstrap: [
+        AppComponent
+    ], imports: [BrowserModule,
+        AppRoutingModule,
+        GoogleMapsModule], providers: [provideHttpClient(withInterceptorsFromDi())] })
 export class AppModule { }
