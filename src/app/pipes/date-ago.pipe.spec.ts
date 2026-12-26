@@ -1,4 +1,3 @@
-/* tslint:disable:no-unused-variable */
 import { DateAgoPipe } from './date-ago.pipe';
 
 

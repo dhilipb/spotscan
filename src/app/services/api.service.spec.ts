@@ -1,6 +1,5 @@
-/* tslint:disable:no-unused-variable */
 
-import { TestBed, inject, waitForAsync } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { ApiService } from './api.service';
 
 describe('Service: Api', () => {

@@ -1,7 +1,7 @@
 @if (post) {
   <div class="map-info-window-container">
     <a [href]="'https://instagram.com/p/' + post?.code" target="_blank">
-      <img [src]="(post?.images)[0]" class="insta-image" onerror="this.parentNode.parentNode.style.display = 'none'" />
+      <img [src]="(post?.images)[0]" class="insta-image" alt="Instagram post" onerror="this.parentNode.parentNode.style.display = 'none'" />
     </a>
     @if (post?.username) {
       <div class="author">

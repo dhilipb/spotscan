@@ -11,8 +11,8 @@ import { ScrapedPostDto } from '../models';
 export class PostsDisplayComponent implements OnInit {
 
   @Input() posts: ScrapedPostDto[] = [];
-  @Output() deletePost: EventEmitter<ScrapedPostDto> = new EventEmitter();
-  @Output() refreshPost: EventEmitter<ScrapedPostDto> = new EventEmitter();
+  @Output() deletePost = new EventEmitter<ScrapedPostDto>();
+  @Output() refreshPost = new EventEmitter<ScrapedPostDto>();
 
   constructor(
     private elementRef: ElementRef

@@ -12,12 +12,12 @@ import { ScrapedPostDto } from '../models';
 export class PostInfoWindowComponent implements OnInit {
 
   @Input() post: ScrapedPostDto;
-  @Output() deletePost: EventEmitter<ScrapedPostDto> = new EventEmitter();
-  @Output() refreshPost: EventEmitter<ScrapedPostDto> = new EventEmitter();
+  @Output() deletePost = new EventEmitter<ScrapedPostDto>();
+  @Output() refreshPost = new EventEmitter<ScrapedPostDto>();
 
-  public isAdmin: boolean = !!sessionStorage.getItem('ADMIN');
+  public isAdmin = !!sessionStorage.getItem('ADMIN');
 
-  showCaption: boolean = false;
+  showCaption = false;
 
   constructor() { }
 

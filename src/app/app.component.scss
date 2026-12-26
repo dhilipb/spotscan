@@ -28,10 +28,9 @@
     flex: 1 1 50%;
     position: relative;
 
-    ::ng-deep google-map .map-container {
+    .map {
       position: absolute;
-      top: 0;
-      bottom: 0;
+      inset: 0;
     }
 
     .maps-crosshair {

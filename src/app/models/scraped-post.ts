@@ -7,5 +7,4 @@ export interface ScrapedPostDto {
   username: string;
   like_count: number;
   taken_at: number;
-  markerOptions?: google.maps.MarkerOptions;
 }

@@ -7,7 +7,7 @@ import { Pipe, PipeTransform } from '@angular/core';
 })
 export class DateAgoPipe implements PipeTransform {
 
-  transform(value: any, args?: any): any {
+  transform(value: any): any {
     if (value) {
       const seconds = Math.floor((+new Date() - +new Date(value)) / 1000);
       if (seconds < 29) { // less than 30 seconds ago will show as 'Just now'
@@ -24,8 +24,7 @@ export class DateAgoPipe implements PipeTransform {
       };
 
       let counter;
-      // tslint:disable-next-line: forin
-      for (const i in intervals) {
+           for (const i in intervals) {
         counter = Math.floor(seconds / intervals[i]);
         if (counter > 0) {
           if (counter === 1) {
